@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Cle — Brasilialainen kahvila Helsinki Kruununhaka</title>
+<meta name="description" content="Cafe Cle — viihtyisa brasilialainen kahvila Kruununhaassa, Helsinki. Erikoiskahvit, tuoreet leivonnaiset, brunssi. Mariankatu 21, 00170 Helsinki.">
+<meta name="keywords" content="Cafe Cle, kahvila Helsinki, brasilialainen kahvila, Kruununhaka, erikoiskahvi, brunssi Helsinki, leivonnaiset, Mariankatu">
+<meta property="og:title" content="Cafe Cle — Brasilialainen kahvila Helsinki">
+<meta property="og:description" content="Viihtyisa brasilialainen kahvila Kruununhaassa. Erikoiskahvit, leivonnaiset, brunssi.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="logo.svg"><rect rx='15' width='100' height='100' fill='%2392400e'/><text x='50' y='70' text-anchor='middle' fill='white' font-size='50' font-family='system-ui' font-weight='bold'>C</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#92400e;--accent:#d97706;--bg:#06060b;--surface:#0c0c15;--surface2:#111119;--text:#f0f0f8;--muted:#b0b0c8;--border:rgba(255,255,255,.06)}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;overflow-x:hidden}
+a{color:var(--primary);text-decoration:none}
+h1,h2,h3{letter-spacing:-.03em;color:#fff}
+::selection{background:var(--primary);color:#fff}
+
+/* Preloader */
+.preloader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .6s,visibility .6s}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-icon{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;animation:pulse 1.2s infinite}
+.preloader-bar{width:120px;height:2px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.preloader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;animation:loadbar 1.5s ease-out forwards}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.7}}
+@keyframes loadbar{0%{width:0}100%{width:100%}}
+
+/* Scroll progress */
+.scroll-prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:10001;width:0;transition:width .1s}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 24px;transition:all .4s}
+nav.scrolled{background:rgba(6,6,11,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:72px}
+.nav-logo{font-weight:800;font-size:20px;color:#fff;display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--accent))!important;color:#fff!important;padding:10px 24px;border-radius:50px;font-weight:600;font-size:13px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:#fff;transition:all .3s;border-radius:2px}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(6,6,11,.98);z-index:1050;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;font-size:22px;font-weight:600}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(6,6,11,.3),var(--bg)),linear-gradient(135deg,var(--primary),var(--accent));background-size:cover}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none}
+.hero-orb-1{width:500px;height:500px;background:var(--primary);opacity:.08;top:-10%;right:-10%;animation:orbFloat 20s ease-in-out infinite}
+.hero-orb-2{width:400px;height:400px;background:var(--accent);opacity:.06;bottom:-10%;left:-10%;animation:orbFloat 25s ease-in-out infinite reverse}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+.hero-content{max-width:1200px;margin:0 auto;padding:160px 24px 100px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:8px 20px;border-radius:50px;font-size:.82rem;color:var(--accent);margin-bottom:24px;font-weight:600}
+.hero-badge .dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);line-height:1.1;font-weight:800;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:36px;max-width:600px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:16px 32px;border-radius:50px;font-weight:700;font-size:1rem;transition:all .2s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);padding:16px 32px;border-radius:50px;font-weight:600;border:1px solid var(--border);transition:all .2s}
+.btn-secondary:hover{border-color:var(--primary);color:#fff}
+.hero-stats{display:flex;gap:48px;margin-top:48px;flex-wrap:wrap}
+.hero-stats .stat{text-align:center}
+.hero-stats .num{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stats .label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* Sections */
+section{padding:100px 24px}
+.container{max-width:1200px;margin:0 auto}
+.section-badge{display:inline-block;padding:6px 16px;border:1px solid var(--primary);border-radius:50px;font-size:.8rem;color:var(--primary);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.section-title{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;margin-bottom:16px}
+.section-desc{color:var(--muted);font-size:1.05rem;max-width:600px;margin-bottom:48px}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.service-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;transition:all .3s}
+.service-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,.2)}
+.service-icon{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
+.service-card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.service-card p{color:var(--muted);font-size:.9rem}
+
+/* Why us */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.why-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center}
+.why-num{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.why-card h3{margin:8px 0;font-size:1rem}
+.why-card p{color:var(--muted);font-size:.85rem}
+
+/* Reviews */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px}
+.review-stars{color:var(--accent);font-size:1.2rem;margin-bottom:12px}
+.review-text{color:var(--muted);font-size:.95rem;font-style:italic;margin-bottom:16px}
+.review-author{font-weight:600;font-size:.9rem}
+.review-source{color:var(--muted);font-size:.8rem}
+
+/* CTA */
+.cta-section{text-align:center;background:linear-gradient(135deg,rgba(146,64,14,.1),var(--surface));border-radius:32px;padding:80px 24px;margin:0 24px}
+.cta-section h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:16px}
+.cta-section p{color:var(--muted);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
+.contact-card .icon{font-size:2rem;margin-bottom:12px}
+.contact-card h3{font-size:1rem;margin-bottom:8px}
+.contact-card p{color:var(--muted);font-size:.9rem}
+.contact-card a{color:var(--accent)}
+
+/* Map */
+.map-container{margin-top:32px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.map-container iframe{width:100%;height:300px;border:0;filter:grayscale(.3) brightness(.8)}
+
+/* Footer */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 24px;text-align:center}
+.footer-logo{font-weight:800;font-size:1.2rem;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.footer-logo .nav-logo-icon{width:32px;height:32px;font-size:14px;border-radius:8px}
+footer p{color:var(--muted);font-size:.85rem}
+.footer-ytunnus{color:var(--muted);font-size:.75rem;margin-top:8px}
+.footer-credit{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);font-size:.75rem;color:rgba(255,255,255,.3)}
+.footer-credit a{color:rgba(255,255,255,.4)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero h1{font-size:2.2rem}
+  .hero-stats{gap:24px}
+  .hero-stats .num{font-size:1.6rem}
+  section{padding:60px 16px}
+  .cta-section{margin:0 16px;padding:48px 16px}
+}
+
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;opacity:.18;filter:brightness(.7)}
+.gallery-section{padding:80px 24px}
+.gallery-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.gallery-grid img{width:100%;height:280px;object-fit:cover;border-radius:16px;border:1px solid var(--border);transition:all .3s}
+.gallery-grid img:hover{transform:scale(1.02);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+@media(max-width:768px){.gallery-grid{grid-template-columns:1fr;gap:12px}.gallery-grid img{height:220px}}
+
+/* Upgraded logo styles */
+.nav-logo-icon{width:48px;height:48px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo-icon img,.nav-logo-icon svg{width:100%;height:100%;object-fit:contain}
+.footer-logo .nav-logo-icon{width:36px;height:36px;border-radius:10px}
+
+</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-icon">C</div>
+  <div class="preloader-bar"><span></span></div>
+</div>
+<div class="scroll-prog" id="scrollProg"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><img src="logo.svg" alt="Cafe Cle — Brasilialainen kahvila Helsinki Kruununhaka" loading="eager"></div>
+      <span>Cafe Cle</span>
+    </div>
+    <div class="nav-links">
+      <a href="#palvelut">Palvelut</a>
+      <a href="#miksi">Miksi me</a>
+      <a href="#arvostelut">Arvostelut</a>
+      <a href="#kuvat">Kuvat</a><a href="#yhteystiedot">Yhteystiedot</a>
+      <a href="tel:0442494921" class="nav-cta">Soita nyt</a>
+    </div>
+    <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open');this.classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="#palvelut" onclick="this.parentElement.classList.remove('open')">Palvelut</a>
+  <a href="#miksi" onclick="this.parentElement.classList.remove('open')">Miksi me</a>
+  <a href="#arvostelut" onclick="this.parentElement.classList.remove('open')">Arvostelut</a>
+  <a href="#yhteystiedot" onclick="this.parentElement.classList.remove('open')">Yhteystiedot</a>
+  <a href="tel:0442494921" class="btn-primary" onclick="this.parentElement.classList.remove('open')">Soita nyt</a>
+</div>
+
+<section class="hero"><div class="hero-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=600&fit=crop" alt="cafe-cle" loading="eager"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Avoinna nyt</div>
+    <h1>Brasilialainen <span>kahvila</span> Kruununhaassa</h1>
+    <p>Tervetuloa nauttimaan aidoista brasilialaisista erikoiskahveista, tuoreista leivonnaisista ja rennosta tunnelmasta aivan Helsingin sydamessa.</p>
+    <div class="hero-btns">
+      <a href="tel:0442494921" class="btn-primary">Soita: 044 249 4921</a>
+      <a href="#palvelut" class="btn-secondary">Katso palvelut</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">100%</div><div class="label">Brasilialaista laatua</div></div>
+      <div class="stat"><div class="num">6pv</div><div class="label">Viikossa avoinna</div></div>
+      <div class="stat"><div class="num">4.9</div><div class="label">Google-arvosana</div></div>
+      <div class="stat"><div class="num">Cle</div><div class="label">Ainutlaatuinen kokemus</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="palvelut">
+  <div class="container">
+    <div class="section-badge">Palvelut</div>
+    <h2 class="section-title reveal">Mita tarjoamme</h2>
+    <p class="section-desc reveal">Brasilialaista lamminhenkisyytta ja huolella valmistettuja herkkuja jokaiselle maistelijalle.</p>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon">&#9749;</div><h3>Erikoiskahvi</h3><p>Aidot brasilialaiset erikoiskahvit ammattitaidolla valmistettuna. Espresso, latte, cappuccino ja paljon muuta.</p></div>
+      <div class="service-card reveal"><div class="service-icon">&#127856;</div><h3>Leivonnaiset</h3><p>Tuoreet leivonnaiset ja kakut leivotaan paivittain. Brasilialaisia ja suomalaisia makuja yhdistellen.</p></div>
+      <div class="service-card reveal"><div class="service-icon">&#127859;</div><h3>Brunssi</h3><p>Taydellinen brunssi viikonloppuisin. Tuoreita ainesosia, lamminhenkinen tunnelma ja brasilialaista twistia.</p></div>
+      <div class="service-card reveal"><div class="service-icon">&#129380;</div><h3>Take away</h3><p>Kiireessa? Tilaa kahvisi ja leivonnaisesi mukaan. Nopea palvelu, sama laatu kuin paikan paalla.</p></div>
+      <div class="service-card reveal"><div class="service-icon">&#127874;</div><h3>Tilausleivonnaiset</h3><p>Tilaa ainutlaatuiset kakut ja leivonnaiset juhliin, syntymapaiville tai yritystilaisuuksiin.</p></div>
+      <div class="service-card reveal"><div class="service-icon">&#127879;</div><h3>Yksityistilaisuudet</h3><p>Jarjesta unohtumaton tilaisuus viihtyisassa kahvilassamme. Raataloidyt menut ja palvelut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="miksi" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-badge">Miksi me</div>
+    <h2 class="section-title reveal">Miksi valita Cafe Cle?</h2>
+    <p class="section-desc reveal">Tuomme Brasilian lampiman tunnelman keskelle Helsinkia.</p>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-num">&#9749;</div><h3>Aito brasilialainen kahvi</h3><p>Kaytetaan vain laadukkaita brasilialaisia papuja, paahdettuna taydellisesti.</p></div>
+      <div class="why-card reveal"><div class="why-num">&#10084;</div><h3>Tehty rakkaudella</h3><p>Jokainen leivonnainen ja annos valmistetaan kasin, intohimolla ja huolella.</p></div>
+      <div class="why-card reveal"><div class="why-num">&#127968;</div><h3>Viihtyisa tunnelma</h3><p>Lammin ja kutsuva tila Kruununhaan sydamessa. Kuin toinen olohuone.</p></div>
+      <div class="why-card reveal"><div class="why-num">&#127757;</div><h3>Kruununhaka</h3><p>Taydellinen sijainti historiallisessa Kruununhaassa, Mariankatu 21.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="arvostelut">
+  <div class="container">
+    <div class="section-badge">Arvostelut</div>
+    <h2 class="section-title reveal">Asiakkaat kertovat</h2>
+    <div class="reviews-grid" style="margin-top:32px">
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Paras kahvila Kruununhaassa! Brasilialaiset kahvit ovat aivan omaa luokkaansa. Tunnelma on lammin ja henkilokunta ystavallista."</p>
+        <div class="review-author">Maria K.</div>
+        <div class="review-source">Google</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Ihana loyto! Leivonnaiset ovat tuoreita ja maukkaita. Brunssi on ehdottomasti kokeilemisen arvoinen. Tullaan uudestaan."</p>
+        <div class="review-author">Tomi H.</div>
+        <div class="review-source">Google</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Viihtyisa paikka jossa aika kuluu kuin siivillä. Erinomainen kahvi ja palvelu. Suosittelen kaytannossa kaikille."</p>
+        <div class="review-author">Laura S.</div>
+        <div class="review-source">Facebook</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-section reveal">
+    <h2>Tule nauttimaan hetkesta</h2>
+    <p>Poikkea kahville tai varaa yksityistilaisuus. Olemme taalla sinua varten.</p>
+    <div class="cta-btns">
+      <a href="tel:0442494921" class="btn-primary">Soita: 044 249 4921</a>
+      <a href="mailto:cafeclehelsinki@gmail.com" class="btn-secondary">Laheta viesti</a>
+    </div>
+  </div>
+</section>
+
+<section id="yhteystiedot" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-badge">Yhteystiedot</div>
+    <h2 class="section-title reveal">Loyda meidat</h2>
+    <div class="contact-grid" style="margin-top:32px">
+      <div class="contact-card reveal"><div class="icon">&#128222;</div><h3>Puhelin</h3><p><a href="tel:0442494921">044 249 4921</a></p></div>
+      <div class="contact-card reveal"><div class="icon">&#128205;</div><h3>Sijainti</h3><p>Mariankatu 21<br>00170 Helsinki<br>Kruununhaka</p></div>
+      <div class="contact-card reveal"><div class="icon">&#128336;</div><h3>Aukioloajat</h3><p>Ti-La 9:00-16:00<br>Su 10:00-15:00<br>Ma suljettu</p></div>
+      <div class="contact-card reveal"><div class="icon">&#9993;</div><h3>Sahkoposti</h3><p><a href="mailto:cafeclehelsinki@gmail.com">cafeclehelsinki@gmail.com</a></p></div>
+    </div>
+    <div class="map-container reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1984.5!2d24.955!3d60.171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMariankatu+21%2C+00170+Helsinki!5e0!3m2!1sfi!2sfi!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section" id="kuvat"><div class="container">
+  <div class="section-badge">Kuvat</div>
+  <h2 class="section-title reveal">Kuvia meistä</h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="Kuva 1" class="reveal" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop" alt="Kuva 2" class="reveal" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop" alt="Kuva 3" class="reveal" loading="lazy">
+  </div>
+</div></section>
+<footer>
+  <div class="container">
+    <div class="footer-logo">
+      <div class="nav-logo-icon"><img src="logo.svg" alt="Cafe Cle — Brasilialainen kahvila Helsinki Kruununhaka" loading="eager"></div>
+      Cafe Cle
+    </div>
+    <p>Brasilialainen kahvila Kruununhaassa, Helsinki</p>
+    <p class="footer-ytunnus">Y-tunnus: 3391918-7</p>
+    <div class="footer-credit">
+      Verkkosivut: <a href="https://elfennir.com" target="_blank">El Fennir Agency</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('done'),800)});
+window.addEventListener('scroll',()=>{
+  const p=window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100;
+  document.getElementById('scrollProg').style.width=p+'%';
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
